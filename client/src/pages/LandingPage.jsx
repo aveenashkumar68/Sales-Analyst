@@ -88,8 +88,8 @@ const TRUST_METRICS = [
 
 const FAQS = [
   {
-    q: 'What CSV formats and sizes are supported?',
-    a: 'Any standard UTF-8 tabular .csv file with a header row up to 10 MB and 100,000 rows is supported.',
+    q: 'What file formats and sizes are supported?',
+    a: 'Tabular .csv, .tsv, Excel (.xlsx / .xls), and .json files up to 10 MB and 100,000 rows are supported.',
   },
   {
     q: 'How does automatic data cleaning work?',

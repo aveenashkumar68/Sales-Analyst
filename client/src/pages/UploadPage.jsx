@@ -24,7 +24,7 @@ export default function UploadPage({ onUploaded }) {
   }
 
   return (
-    <Card title="Upload Sales CSV">
+    <Card title="Upload Sales Data">
       <div
         className={`drop-zone ${dragging ? 'dragging' : ''}`}
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
@@ -41,12 +41,12 @@ export default function UploadPage({ onUploaded }) {
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click();
         }}
-        aria-label="Drop a CSV file here or press Enter to browse"
+        aria-label="Drop a sales data file here or press Enter to browse"
       >
         <input
           ref={inputRef}
           type="file"
-          accept=".csv,text/csv"
+          accept=".csv,.tsv,.xlsx,.xls,.json,text/csv,text/tab-separated-values,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
           hidden
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
@@ -59,10 +59,10 @@ export default function UploadPage({ onUploaded }) {
         </div>
 
         <div style={{ fontSize: 18, fontWeight: 500, marginBottom: 8 }}>
-          {loading ? 'Profiling CSV with DuckDB...' : 'Drop your sales CSV here, or click to browse'}
+          {loading ? 'Cleaning & profiling data with Pandas...' : 'Drop your sales file here, or click to browse'}
         </div>
         <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-          CSV only • Max 10 MB • Up to 100,000 rows • Auto-deleted after 1 hour
+          CSV, TSV, Excel (.xlsx/.xls), JSON • Max 10 MB • Up to 100,000 rows • Auto-deleted after 1 hour
         </div>
       </div>
 

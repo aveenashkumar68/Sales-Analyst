@@ -152,3 +152,19 @@ test('HTTP security tests: invalid id, SQL injection column, filter value, quali
   const csvText = await expRes.text();
   assert.ok(csvText.includes('Order ID'));
 });
+
+test('Supports TSV and JSON uploads via Pandas loader', async () => {
+  const tsvForm = new FormData();
+  tsvForm.append('file', new Blob(['Category\tSales\nTech\t400\nFurniture\t250\n'], { type: 'text/tab-separated-values' }), 'sales.tsv');
+  const tsvRes = await fetch(`${baseUrl}/api/upload`, { method: 'POST', body: tsvForm });
+  assert.equal(tsvRes.status, 200);
+  const tsvBody = await tsvRes.json();
+  assert.equal(tsvBody.rowCount, 2);
+
+  const jsonForm = new FormData();
+  jsonForm.append('file', new Blob([JSON.stringify([{ Category: 'Tech', Sales: 600 }, { Category: 'Books', Sales: 120 }])], { type: 'application/json' }), 'sales.json');
+  const jsonRes = await fetch(`${baseUrl}/api/upload`, { method: 'POST', body: jsonForm });
+  assert.equal(jsonRes.status, 200);
+  const jsonBody = await jsonRes.json();
+  assert.equal(jsonBody.rowCount, 2);
+});

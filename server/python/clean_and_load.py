@@ -1,7 +1,27 @@
 import json
+import os
 import sqlite3
 import sys
 import pandas as pd
+
+
+def load_dataframe(file_path: str) -> pd.DataFrame:
+    ext = os.path.splitext(file_path)[1].lower()
+    if ext == ".csv":
+        return pd.read_csv(file_path)
+    if ext == ".tsv":
+        return pd.read_csv(file_path, sep="\t")
+    if ext in (".xlsx", ".xls"):
+        return pd.read_excel(file_path)
+    if ext == ".json":
+        try:
+            df = pd.read_json(file_path)
+        except ValueError:
+            df = pd.read_json(file_path, lines=True)
+        if not isinstance(df, pd.DataFrame):
+            raise ValueError("JSON must represent a tabular array of records.")
+        return df
+    raise ValueError(f"Unsupported file extension: {ext}")
 
 
 def clean_column_names(df: pd.DataFrame) -> pd.DataFrame:
@@ -69,9 +89,9 @@ def main():
     csv_path, db_path, table_name = sys.argv[1], sys.argv[2], sys.argv[3]
 
     try:
-        df = pd.read_csv(csv_path)
+        df = load_dataframe(csv_path)
     except Exception as exc:
-        print(json.dumps({"error": f"Could not parse CSV: {exc}", "code": "INVALID_CSV"}))
+        print(json.dumps({"error": f"Could not parse data file: {exc}", "code": "INVALID_CSV"}))
         sys.exit(2)
 
     raw_rows = int(len(df))

@@ -20,13 +20,15 @@ const storage = multer.diskStorage({
   },
 });
 
+const ALLOWED_EXTENSIONS = new Set(['.csv', '.tsv', '.xlsx', '.xls', '.json']);
+
 const upload = multer({
   storage,
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
-    if (ext !== '.csv') {
-      const err = new Error('Only .csv files are accepted.');
+    if (!ALLOWED_EXTENSIONS.has(ext)) {
+      const err = new Error('Unsupported file type. Allowed formats: .csv, .tsv, .xlsx, .xls, .json.');
       err.status = 400;
       err.code = 'INVALID_FILE_TYPE';
       return cb(err);
