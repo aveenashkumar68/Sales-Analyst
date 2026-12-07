@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+uploads/
+server/uploads/
+*.duckdb
+*.duckdb.wal
+dist/
+.DS_Store

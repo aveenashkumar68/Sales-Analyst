@@ -1,0 +1,43 @@
+:root {
+  /* Surfaces */
+  --bg-app: #121212;
+  --bg-card: #1c1c1e;
+  --bg-card-raised: #232326;
+  --border-subtle: #2c2c30;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1a8;
+  --text-muted: #8b8b94;
+
+  /* Accents (from DESIGN.md & Stitch) */
+  --accent-orange: #ff4a1c;
+  --accent-yellow: #ffd02b;
+  --accent-green: #3ddc97;
+  --accent-purple: #8b5cff;
+  --accent-purple-light: #b9a2ff;
+  --accent-yellow-light: #ffe27a;
+
+  /* Shape */
+  --radius-card: 20px;
+  --radius-bar: 14px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Glow for KPI icons */
+  --glow-orange: 0 0 24px rgba(255, 74, 28, 0.45);
+  --glow-yellow: 0 0 24px rgba(255, 208, 43, 0.40);
+  --glow-green: 0 0 24px rgba(61, 220, 151, 0.40);
+  --glow-purple: 0 0 24px rgba(139, 92, 255, 0.40);
+
+  /* Typography */
+  --font-sans: 'Urbanist', 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
