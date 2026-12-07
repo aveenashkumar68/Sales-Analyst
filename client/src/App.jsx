@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
-import { Download, ArrowLeft } from 'lucide-react';
+import { Download, ArrowLeft, Menu } from 'lucide-react';
 import Sidebar from './components/Sidebar.jsx';
 import Button from './components/Button.jsx';
 import LandingPage from './pages/LandingPage.jsx';
@@ -34,6 +34,8 @@ export default function App() {
   const [dataset, setDataset] = useState(null);
   const [health, setHealth] = useState({ checked: false, ok: true, label: '' });
   const [exporting, setExporting] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigateTo = useCallback((nextPage) => {
     setPage(nextPage);
@@ -122,11 +124,23 @@ export default function App() {
         onNavigate={navigateTo}
         dataset={dataset}
         onExport={handleExport}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
       />
 
       <main className="main-content">
         <header className="top-bar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <button
+              type="button"
+              className="sidebar-mobile-trigger"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu size={20} />
+            </button>
             <Button variant="ghost" onClick={() => navigateTo('landing')} title="Back to Home">
               <ArrowLeft size={16} aria-hidden="true" />
               Home
