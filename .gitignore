@@ -7,3 +7,4 @@ server/uploads/
 *.duckdb.wal
 dist/
 .DS_Store
+requirements.txt

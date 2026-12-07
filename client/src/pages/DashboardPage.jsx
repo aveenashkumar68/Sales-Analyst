@@ -8,10 +8,11 @@ import ShareBar from '../components/ShareBar.jsx';
 import TrendChart from '../components/TrendChart.jsx';
 import TransactionsCard from '../components/TransactionsCard.jsx';
 import BlockChart from '../components/BlockChart.jsx';
+import PieChartCard from '../components/PieChartCard.jsx';
 import FilterPanel from '../components/FilterPanel.jsx';
 
 export default function DashboardPage({ dataset, report, filterState }) {
-  const { kpis, trend, share, loading, error, reload } = report;
+  const { kpis, trend, share, top, loading, error, reload } = report;
   const {
     metric, setMetric,
     dimension, setDimension,
@@ -97,10 +98,17 @@ export default function DashboardPage({ dataset, report, filterState }) {
       </Card>
 
       <div className="dashboard-bottom-grid">
-        <div className="col-span-7">
+        <div className="col-span-6">
           <BlockChart items={share?.items || []} dimensionLabel={dimension || 'Category'} />
         </div>
-        <div className="col-span-5">
+        <div className="col-span-6">
+          <PieChartCard
+            items={top?.items || []}
+            dimensionLabel={dimension || 'Category'}
+            metricLabel={kpis?.primaryMetric || 'Value'}
+          />
+        </div>
+        <div className="col-span-12">
           <FilterPanel
             columns={dataset?.columns || []}
             metric={metric}

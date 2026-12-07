@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
-import { fetchKpis, fetchTrend, fetchShare, fetchInsights, getErrorMessage } from '../api/client.js';
+import { fetchKpis, fetchTrend, fetchShare, fetchTop, fetchInsights, getErrorMessage } from '../api/client.js';
 
 export function useReport(datasetId, queryPayload) {
-  const [data, setData] = useState({ kpis: null, trend: null, share: null, insights: [] });
+  const [data, setData] = useState({ kpis: null, trend: null, share: null, top: null, insights: [] });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -19,11 +19,12 @@ export function useReport(datasetId, queryPayload) {
       fetchKpis(datasetId, queryPayload),
       fetchTrend(datasetId, queryPayload),
       fetchShare(datasetId, queryPayload),
+      fetchTop(datasetId, { ...queryPayload, limit: 6 }),
       fetchInsights(datasetId, queryPayload),
     ])
-      .then(([kpis, trend, share, ins]) => {
+      .then(([kpis, trend, share, top, ins]) => {
         if (!active) return;
-        setData({ kpis, trend, share, insights: ins.insights || [] });
+        setData({ kpis, trend, share, top, insights: ins.insights || [] });
       })
       .catch((err) => {
         if (active) setError(getErrorMessage(err));

@@ -410,8 +410,89 @@ select {
   grid-column: span 7;
 }
 
+.col-span-6 {
+  grid-column: span 6;
+}
+
 .col-span-5 {
   grid-column: span 5;
+}
+
+.col-span-12 {
+  grid-column: span 12;
+}
+
+/* Pie Chart Card */
+.pie-card-grid {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.pie-center-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 28px;
+  text-align: center;
+}
+
+.pie-center-pct {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.pie-center-name {
+  font-size: 11px;
+  color: var(--text-secondary);
+  max-width: 90px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.pie-center-val {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.pie-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pie-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 7px 10px;
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.pie-legend-row.hovered {
+  background: var(--bg-card-raised);
+  transform: translateX(3px);
+}
+
+.pie-legend-name {
+  font-size: 13px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Stepped Block Chart */
@@ -443,12 +524,13 @@ select {
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
+  gap: 8px;
   height: 210px;
   padding-top: var(--space-3);
 }
 
 .stepped-block {
-  width: 92px;
+  width: 84px;
   border-radius: var(--radius-card);
   padding: var(--space-3);
   display: flex;
@@ -458,10 +540,6 @@ select {
   color: #121212;
   font-weight: 600;
   transition: height 0.3s ease;
-}
-
-.stepped-block + .stepped-block {
-  margin-left: -18px;
 }
 
 .stepped-block.yellow {
@@ -632,8 +710,15 @@ select {
     justify-content: center;
   }
   .col-span-7,
+  .col-span-6,
   .col-span-5 {
     grid-column: span 12;
+  }
+}
+
+@media (max-width: 639px) {
+  .pie-card-grid {
+    grid-template-columns: 1fr;
   }
 }
 
