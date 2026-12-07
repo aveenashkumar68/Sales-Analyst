@@ -317,38 +317,74 @@ export default function LandingPage({ onLaunch, onOpenLegal, health }) {
           </div>
         </section>
 
-        <section className="saas-band">
-          <div className="saas-container">
-            <div className="card landing-footer-cta">
-              <div>
-                <h2 style={{ margin: '0 0 6px', fontSize: 24, fontWeight: 600 }}>
-                  Ready to analyze your sales data?
-                </h2>
-                <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-                  No account required. Automatic Pandas cleaning + SQL analytics in seconds.
-                </p>
-              </div>
-              <Button variant="primary" onClick={onLaunch} style={{ padding: '13px 26px', fontSize: 15 }}>
-                Go to SalesAnalyst
-                <ArrowRight size={18} aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-        </section>
       </main>
 
       <footer className="saas-footer-band">
-        <div className="saas-container landing-footer" style={{ marginTop: 0, borderTop: 'none', paddingTop: 0 }}>
-          <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>
-            © {new Date().getFullYear()} SalesAnalyst. All rights reserved.
+        <div className="saas-container">
+          <div className="saas-footer-grid">
+            <div className="saas-footer-brand">
+              <div className="landing-brand" style={{ marginBottom: 12 }}>
+                <div className="logo-mark" aria-hidden="true">
+                  <BarChart3 size={18} />
+                </div>
+                <span className="logo-text">SalesAnalyst</span>
+              </div>
+              <p style={{ margin: '0 0 16px', color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.6, maxWidth: 280 }}>
+                Instant self-serve sales analytics for CSV, TSV, Excel, and JSON files—cleaned by Pandas and queried via safe SQL.
+              </p>
+              <span className="badge-pill">
+                <ShieldCheck size={13} color="var(--accent-green)" aria-hidden="true" />
+                1-Hour Ephemeral Privacy
+              </span>
+            </div>
+
+            <div className="saas-footer-col">
+              <div className="saas-footer-heading">Product</div>
+              <button type="button" className="footer-link-btn" onClick={(e) => scrollToSection(e, 'features')}>
+                Features
+              </button>
+              <button type="button" className="footer-link-btn" onClick={(e) => scrollToSection(e, 'how-it-works')}>
+                How It Works
+              </button>
+              <button type="button" className="footer-link-btn" onClick={(e) => scrollToSection(e, 'faq')}>
+                FAQ
+              </button>
+              <button type="button" className="footer-link-btn" onClick={onLaunch}>
+                Launch Analyst
+              </button>
+            </div>
+
+            <div className="saas-footer-col">
+              <div className="saas-footer-heading">Capabilities</div>
+              <span className="saas-footer-text">CSV, TSV &amp; JSON</span>
+              <span className="saas-footer-text">Excel (.xlsx / .xls)</span>
+              <span className="saas-footer-text">Data Quality Audit</span>
+              <span className="saas-footer-text">Filtered CSV Export</span>
+            </div>
+
+            <div className="saas-footer-col">
+              <div className="saas-footer-heading">Legal</div>
+              <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('privacy')}>
+                Privacy Policy
+              </button>
+              <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('terms')}>
+                Terms &amp; Conditions
+              </button>
+            </div>
           </div>
-          <div className="landing-footer-links">
-            <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('privacy')}>
-              Privacy Policy
-            </button>
-            <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('terms')}>
-              Terms &amp; Conditions
-            </button>
+
+          <div className="saas-footer-bottom">
+            <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>
+              © {new Date().getFullYear()} SalesAnalyst. All rights reserved.
+            </div>
+            <div className="landing-footer-links">
+              <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('privacy')}>
+                Privacy Policy
+              </button>
+              <button type="button" className="footer-link-btn" onClick={() => onOpenLegal('terms')}>
+                Terms &amp; Conditions
+              </button>
+            </div>
           </div>
         </div>
       </footer>
